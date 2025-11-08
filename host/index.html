@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Host APP</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>🍎 Catch The Fruit!</h1>
+    <div class="score">Score: <span id="score">0</span></div>
+    <iframe id="game-app" src="../game-app/index.html" frameborder="0"></iframe>
+
+    <script>
+      let score = 0;
+
+      window.addEventListener('message', (event) => {
+        if (event.data.type === 'score') {
+          score += 1;
+          document.getElementById('score').textContent = score;
+        }
+      })
+    </script>
+</body>
+</html>
